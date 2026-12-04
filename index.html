@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5A0B24">
+  <title>E-Card · Miguel Angel Polania</title>
+  <meta name="description" content="E-Card de Miguel Angel Polania, estudiante de ADSO en el SENA: proyectos, GitHub, LinkedIn y contacto.">
+  <meta property="og:title" content="E-Card · Miguel Angel Polania">
+  <meta property="og:description" content="Estudiante de ADSO · SENA. Mis proyectos y contacto en una sola tarjeta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --burgundy: #5A0B24;
+      --burgundy-light: #6F1030;
+      --burgundy-dark: #3A0716;
+      --gold: #E8B93A;
+      --cream: #FBF3E4;
+      --muted: #8A5A66;
+      --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --photo-w: clamp(132px, 36vw, 160px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--sans);
+      background: var(--burgundy-dark);
+      color: #fff;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* ---------- Tarjeta ---------- */
+    .card {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, var(--burgundy-light) 0%, var(--burgundy-dark) 100%);
+      overflow: hidden;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: max(20px, env(safe-area-inset-top)) 24px 12px;
+    }
+    .hero-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fff;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .logo img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 5px; }
+    .logo.empty {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px dashed var(--gold);
+    }
+    .logo.empty::after {
+      content: "LOGO";
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+    .tag {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+    }
+
+    .photo {
+      width: var(--photo-w);
+      aspect-ratio: 33 / 35;
+      border: 3px solid var(--gold);
+      border-radius: calc(var(--photo-w) / 2) calc(var(--photo-w) / 2) 18px 18px;
+      overflow: hidden;
+      background: #F6EEE0;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+    .name {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(26px, 7vw, 30px);
+      line-height: 1.2;
+      text-align: center;
+    }
+    .role {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-align: center;
+    }
+    .school {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+    }
+    .divider { width: 48px; height: 2px; background: var(--gold); }
+
+    /* ---------- Cuerpo ---------- */
+    .body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 16px max(16px, env(safe-area-inset-bottom));
+    }
+
+    .qr-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px 12px 12px;
+      border-radius: 22px;
+      background: #fff;
+      color: var(--burgundy);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+    .qr-box {
+      flex: none;
+      width: clamp(84px, 24vw, 96px);
+      aspect-ratio: 1;
+      padding: 6px;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      background: #fff;
+      display: block;
+    }
+    .qr-box img, .qr-box canvas { width: 100% !important; height: 100% !important; display: block; }
+    .qr-text { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .qr-title {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: var(--cream);
+      color: var(--burgundy);
+      font-size: 11px;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .pill:hover { background: var(--burgundy); color: var(--gold); }
+
+    .section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section h2 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .section::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(232, 185, 58, 0.5);
+    }
+
+    .projects { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .project {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid var(--gold);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+    .badge {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--burgundy);
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+    }
+    .info { flex: 1; min-width: 0; }
+    .p-name {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.25;
+      color: var(--burgundy);
+    }
+    .p-repo {
+      font-size: 10px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .actions { flex: none; display: flex; gap: 8px; }
+    .btn {
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn:hover { filter: brightness(1.12); }
+    .btn:active { transform: scale(0.96); }
+    .btn-repo { background: var(--burgundy); color: var(--gold); }
+    .btn-live { background: var(--gold); color: var(--burgundy); }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: rgba(232, 185, 58, 0.85);
+    }
+
+    /* Pantallas grandes: la tarjeta se ve como un teléfono centrado */
+    @media (min-width: 500px) {
+      body { display: grid; place-items: center; padding: 24px 0; }
+      .card { min-height: min(932px, calc(100dvh - 48px)); border-radius: 32px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+    }
+    @media (min-width: 400px) {
+      .name { font-size: 30px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+
+    <header class="hero">
+      <div class="hero-top">
+        <!-- Pon tu logo como logo.png en esta misma carpeta -->
+        <div class="logo">
+          <img src="logo.png" alt="Logo" onerror="this.parentElement.classList.add('empty'); this.remove();">
+        </div>
+        <span class="tag">E-CARD · ADSO 2026</span>
+      </div>
+
+      <div class="photo">
+        <img src="foto.jpg" alt="Foto de Miguel Angel Polania">
+      </div>
+
+      <h1 class="name">Miguel Angel Polania</h1>
+      <p class="role">ESTUDIANTE DE ADSO</p>
+      <p class="school">SENA</p>
+      <span class="divider" aria-hidden="true"></span>
+    </header>
+
+    <div class="body">
+
+      <section class="qr-card">
+        <a class="qr-box" id="qr" href="https://github.com/miguelpolania" target="_blank" rel="noopener" aria-label="Código QR que abre mi GitHub"></a>
+        <div class="qr-text">
+          <p class="qr-title">Escanea y conoce mi trabajo</p>
+          <nav class="pills" aria-label="Mis enlaces">
+            <a class="pill" href="https://github.com/miguelpolania" target="_blank" rel="noopener">GitHub</a>
+            <a class="pill" href="https://www.linkedin.com/in/miguel-angel-polania-torales-b762b93b0/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="pill" href="mailto:miguelangelpolaniatorales@gmail.com">Email</a>
+          </nav>
+        </div>
+      </section>
+
+      <div class="section"><h2>Proyectos destacados</h2></div>
+
+      <ol class="projects">
+        <li class="project">
+          <span class="badge">1</span>
+          <div class="info">
+            <p class="p-name">Zyra</p>
+            <p class="p-repo">zyraia2026-lab/Zyra-</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-repo" href="https://github.com/zyraia2026-lab/Zyra-" target="_blank" rel="noopener" aria-label="Ver el repositorio de Zyra">Repo</a>
+            <a class="btn btn-live" href="https://zyra.juandiaz200811.workers.dev/" target="_blank" rel="noopener" aria-label="Abrir Zyra en vivo">Live</a>
+          </div>
+        </li>
+
+        <li class="project">
+          <span class="badge">2</span>
+          <div class="info">
+            <p class="p-name">Portafolio</p>
+            <p class="p-repo">Portafolio</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-repo" href="https://github.com/miguelpolania/Portafolio" target="_blank" rel="noopener" aria-label="Ver el repositorio de Portafolio">Repo</a>
+            <a class="btn btn-live" href="https://miguelpolania.github.io/Portafolio/" target="_blank" rel="noopener" aria-label="Abrir Portafolio en vivo">Live</a>
+          </div>
+        </li>
+
+        <li class="project">
+          <span class="badge">3</span>
+          <div class="info">
+            <p class="p-name">Guía CSS</p>
+            <p class="p-repo">GUIA-CSS</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-repo" href="https://github.com/miguelpolania/GUIA-CSS" target="_blank" rel="noopener" aria-label="Ver el repositorio de Guía CSS">Repo</a>
+            <a class="btn btn-live" href="https://miguelpolania.github.io/GUIA-CSS/" target="_blank" rel="noopener" aria-label="Abrir Guía CSS en vivo">Live</a>
+          </div>
+        </li>
+
+        <li class="project">
+          <span class="badge">4</span>
+          <div class="info">
+            <p class="p-name">Wireframe Responsive</p>
+            <p class="p-repo">wireframe-responsive</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-repo" href="https://github.com/miguelpolania/wireframe-responsive" target="_blank" rel="noopener" aria-label="Ver el repositorio de Wireframe Responsive">Repo</a>
+            <a class="btn btn-live" href="https://miguelpolania.github.io/wireframe-responsive/" target="_blank" rel="noopener" aria-label="Abrir Wireframe Responsive en vivo">Live</a>
+          </div>
+        </li>
+
+        <li class="project">
+          <span class="badge">5</span>
+          <div class="info">
+            <p class="p-name">Bootstrap 1</p>
+            <p class="p-repo">Boostrap1</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-repo" href="https://github.com/miguelpolania/Boostrap1" target="_blank" rel="noopener" aria-label="Ver el repositorio de Bootstrap 1">Repo</a>
+            <a class="btn btn-live" href="https://miguelpolania.github.io/Boostrap1/" target="_blank" rel="noopener" aria-label="Abrir Bootstrap 1 en vivo">Live</a>
+          </div>
+        </li>
+      </ol>
+
+      <footer class="footer">© 2026 Miguel Polania · ADSO</footer>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    // El QR abre este enlace. Cámbialo si quieres que apunte a otra página (por ejemplo, esta misma e-card).
+    var QR_URL = "https://github.com/miguelpolania";
+
+    (function () {
+      var box = document.getElementById("qr");
+      box.href = QR_URL;
+      try {
+        new QRCode(box, {
+          text: QR_URL,
+          width: 240,
+          height: 240,
+          colorDark: "#3A0716",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } catch (e) {
+        // Si no carga la librería, el recuadro muestra el enlace en texto.
+        box.textContent = "GitHub";
+        box.style.cssText += ";display:grid;place-items:center;font-size:12px;font-weight:600;color:#5A0B24;";
+      }
+    })();
+  </script>
+</body>
+</html>
